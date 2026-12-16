@@ -111,4 +111,27 @@ Codify the boundary between **plumbing-only identifiers** and **allowed behavior
 2. **Code-level guard** ([src/utils.py](src/utils.py)) blocks any blacklisted column from entering feature pipelines, alongside an architectural separation where model `fit()`/`score()` accept only `group_id` and whitelisted behavioral features.
 3. **Behavioral verification** (tracked in [todo.md](todo.md) for right after first training): run an identifier-invariance permutation test replacing all IDs while keeping tree links and `group_id` intact to prove scores are bit-for-bit unchanged.
 
+---
+
+## Stage 4: Pruned Data Loading, Causal Process Trees & Saved Machine Trees (`machine_trees.json`)
+
+### Goal
+Build the clean, reusable data-loading and causal process-tree reconstruction pipeline—loading only training-permitted files—and persist an aggregated per-machine behavioral tree (`machine_trees.json`) for inspection and downstream reference.
+
+### Key Decisions & Implementation
+* **Whitelisted DataFrame loaders ([src/utils.py](src/utils.py)):**
+  * `load_events_df()` streams `*.events.jsonl` line-by-line via `json.loads`, keeping only the 7 whitelisted columns (`event_id` set as unique index, `timestamp_us` forced to `int64`). The 6 dropped columns are never allocated in pandas.
+  * `load_initial_processes_df()` loads `initial_processes.json` with its 4 kept columns (`RangeIndex`, since that file has no `event_id`).
+* **Standard Python package entry point ([src/__init__.py](src/__init__.py), [src/main.py](src/main.py)):**
+  * Kept `src/__init__.py` side-effect-free (1-line docstring only) and placed `main()` in `src/main.py` (runnable via `python3 -m src.main`) to avoid circular imports.
+  * `load_training_data()` loads **only** `initial_processes.json` and `reference.events.jsonl` (excluding `development` and `evaluation` from training by construction).
+* **Causal live process-tree replay ([src/process_tree.py](src/process_tree.py)):**
+  * `enrich_exec_events()` seeds live state keyed by `(machine_id, process_key)` from `initial_processes.json`, updates on `fork` → `exec` → `exit` in strict chronological order (zero future information), and attaches `parent_executable`, `grandparent_executable`, ordered `ancestry_path` tuple, and `depth` to every `exec` event (`70,830` rows in `reference`, max depth `4`).
+  * Kept **full executable paths** (e.g. `/usr/bin/sh`, never stripped to basenames) so directory context (such as `/tmp/sh` vs. `/usr/bin/sh` in real telemetry) is preserved.
+* **Saved per-machine behavioral trees ([machine_trees.json](machine_trees.json)):**
+  * `build_machine_trees()` + `save_machine_trees()` aggregate each machine's `reference` `exec` counts into a `/usr/bin/systemd`-rooted tree (marking the 5 initial processes with `is_initial: true` and accumulating `exec_count` along every observed ordered path) and save all 30 trees to [machine_trees.json](machine_trees.json) for future reference and manual inspection.
+  * Initial observation from [machine_trees.json](machine_trees.json): all 30 machines fall into exactly **3 distinct tree topologies** (`10` machines with 12 paths, `10` with 14 paths, `10` with 15 paths; 25 distinct paths fleet-wide)—to be validated quantitatively via multi-view clustering next (checking for any hidden frequency/rate sub-clusters).
+
+
+
 

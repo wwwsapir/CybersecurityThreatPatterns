@@ -1,0 +1,3262 @@
+{
+  "0811445e003af78724b367ff642f0f39": {
+    "total_exec_events": 1914,
+    "distinct_ancestry_paths": 14,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/python3": {
+                "exec_count": 230,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/sort": {
+                    "exec_count": 230,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 437,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/awk": {
+                    "exec_count": 243,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/python3": {
+                    "exec_count": 194,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gzip": {
+                        "exec_count": 194,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 36,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 36,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 73,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 33,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 40,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 84,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 49,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 35,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "0be9bfa5461f271916fe77eb70a3a487": {
+    "total_exec_events": 1679,
+    "distinct_ancestry_paths": 12,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/convert": {
+                "exec_count": 261,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/python3": {
+                "exec_count": 165,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/convert": {
+                    "exec_count": 165,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 369,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 45,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/node": {
+                    "exec_count": 324,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 100,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 50,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 50,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 75,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 32,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 43,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "1a986b895e284550d0f2265dd85b39d0": {
+    "total_exec_events": 2360,
+    "distinct_ancestry_paths": 15,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/git": {
+                "exec_count": 239,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/make": {
+                "exec_count": 275,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/gcc": {
+                    "exec_count": 275,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/as": {
+                        "exec_count": 275,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 286,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/make": {
+                    "exec_count": 286,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gcc": {
+                        "exec_count": 286,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 45,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 45,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 89,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 47,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 42,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 85,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 40,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 45,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "1b0fbfdfa2e11cab7a011db7ae1f3082": {
+    "total_exec_events": 1967,
+    "distinct_ancestry_paths": 14,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/python3": {
+                "exec_count": 209,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/sort": {
+                    "exec_count": 209,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 455,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/awk": {
+                    "exec_count": 194,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/python3": {
+                    "exec_count": 261,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gzip": {
+                        "exec_count": 261,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 46,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 46,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 86,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 44,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 42,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 57,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 28,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 29,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "1cf2d64e9e6a74ae6d6543823916371e": {
+    "total_exec_events": 2347,
+    "distinct_ancestry_paths": 14,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/python3": {
+                "exec_count": 296,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/sort": {
+                    "exec_count": 296,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 489,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/awk": {
+                    "exec_count": 208,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/python3": {
+                    "exec_count": 281,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gzip": {
+                        "exec_count": 281,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 32,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 32,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 108,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 58,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 50,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 108,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 50,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 58,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "2007ce3c2bc56fbd3073bcb1d36f32a1": {
+    "total_exec_events": 2203,
+    "distinct_ancestry_paths": 15,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/git": {
+                "exec_count": 327,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/make": {
+                "exec_count": 258,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/gcc": {
+                    "exec_count": 258,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/as": {
+                        "exec_count": 258,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 222,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/make": {
+                    "exec_count": 222,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gcc": {
+                        "exec_count": 222,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 53,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 53,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 82,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 36,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 46,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 83,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 40,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 43,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "2b7778f3fb8613fd180e53d59a031160": {
+    "total_exec_events": 2594,
+    "distinct_ancestry_paths": 12,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/convert": {
+                "exec_count": 298,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/python3": {
+                "exec_count": 346,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/convert": {
+                    "exec_count": 346,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 539,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 61,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/node": {
+                    "exec_count": 478,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 144,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 72,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 72,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 119,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 56,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 63,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "3e39df6f74636a1b826ee55bc3bc0856": {
+    "total_exec_events": 2607,
+    "distinct_ancestry_paths": 15,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/git": {
+                "exec_count": 239,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/make": {
+                "exec_count": 271,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/gcc": {
+                    "exec_count": 271,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/as": {
+                        "exec_count": 271,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 349,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/make": {
+                    "exec_count": 349,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gcc": {
+                        "exec_count": 349,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 56,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 56,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 111,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 57,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 54,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 87,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 48,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 39,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "42e489b2489c8b010343caa3496274b0": {
+    "total_exec_events": 2014,
+    "distinct_ancestry_paths": 12,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/convert": {
+                "exec_count": 360,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/python3": {
+                "exec_count": 263,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/convert": {
+                    "exec_count": 263,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 336,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 48,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/node": {
+                    "exec_count": 288,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 108,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 61,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 47,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 120,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 67,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 53,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "4e6baa8f6657ce386af688f12a1f7edc": {
+    "total_exec_events": 2116,
+    "distinct_ancestry_paths": 14,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/python3": {
+                "exec_count": 176,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/sort": {
+                    "exec_count": 176,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 538,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/awk": {
+                    "exec_count": 246,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/python3": {
+                    "exec_count": 292,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gzip": {
+                        "exec_count": 292,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 45,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 45,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 71,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 47,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 24,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 82,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 44,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 38,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "5356f42ebd45b4d5475b6ea1d469390f": {
+    "total_exec_events": 2153,
+    "distinct_ancestry_paths": 15,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/git": {
+                "exec_count": 240,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/make": {
+                "exec_count": 227,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/gcc": {
+                    "exec_count": 227,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/as": {
+                        "exec_count": 227,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 270,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/make": {
+                    "exec_count": 270,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gcc": {
+                        "exec_count": 270,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 44,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 44,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 88,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 43,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 45,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 79,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 40,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 39,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "55da795bf772fd27383a275e2835af7f": {
+    "total_exec_events": 3165,
+    "distinct_ancestry_paths": 15,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/git": {
+                "exec_count": 353,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/make": {
+                "exec_count": 388,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/gcc": {
+                    "exec_count": 388,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/as": {
+                        "exec_count": 388,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 332,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/make": {
+                    "exec_count": 332,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gcc": {
+                        "exec_count": 332,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 67,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 67,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 120,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 59,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 61,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 139,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 68,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 71,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "7686d27979c44690c8071f3042ee9f04": {
+    "total_exec_events": 2365,
+    "distinct_ancestry_paths": 12,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/convert": {
+                "exec_count": 355,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/python3": {
+                "exec_count": 321,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/convert": {
+                    "exec_count": 321,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 456,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 60,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/node": {
+                    "exec_count": 396,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 106,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 58,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 48,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 122,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 69,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 53,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "7720db2fb03f5e313ca25293da22f342": {
+    "total_exec_events": 1997,
+    "distinct_ancestry_paths": 12,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/convert": {
+                "exec_count": 231,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/python3": {
+                "exec_count": 302,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/convert": {
+                    "exec_count": 302,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 387,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 43,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/node": {
+                    "exec_count": 344,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 101,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 56,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 45,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 93,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 49,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 44,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "7d2de933d694c8c0a2e3c99eef9e85a3": {
+    "total_exec_events": 2244,
+    "distinct_ancestry_paths": 12,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/convert": {
+                "exec_count": 444,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/python3": {
+                "exec_count": 346,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/convert": {
+                    "exec_count": 346,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 309,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 52,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/node": {
+                    "exec_count": 257,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 132,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 59,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 73,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 113,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 55,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 58,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "9970bbe7173bcf6d6e27d4bf7b2b13f1": {
+    "total_exec_events": 2286,
+    "distinct_ancestry_paths": 15,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/git": {
+                "exec_count": 235,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/make": {
+                "exec_count": 272,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/gcc": {
+                    "exec_count": 272,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/as": {
+                        "exec_count": 272,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 259,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/make": {
+                    "exec_count": 259,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gcc": {
+                        "exec_count": 259,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 41,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 41,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 94,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 46,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 48,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 94,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 54,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 40,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "9acb9631238d5468e0a2dadcba5d4652": {
+    "total_exec_events": 2369,
+    "distinct_ancestry_paths": 12,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/convert": {
+                "exec_count": 287,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/python3": {
+                "exec_count": 382,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/convert": {
+                    "exec_count": 382,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 430,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 62,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/node": {
+                    "exec_count": 368,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 111,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 59,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 52,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 118,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 62,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 56,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "a316c3bc290b50a46c3038766731b2d4": {
+    "total_exec_events": 2281,
+    "distinct_ancestry_paths": 12,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/convert": {
+                "exec_count": 255,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/python3": {
+                "exec_count": 348,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/convert": {
+                    "exec_count": 348,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 434,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 63,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/node": {
+                    "exec_count": 371,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 119,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 61,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 58,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 112,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 71,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 41,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "b3686697dc9781d518eacb13e6a94c28": {
+    "total_exec_events": 2306,
+    "distinct_ancestry_paths": 15,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/git": {
+                "exec_count": 314,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/make": {
+                "exec_count": 282,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/gcc": {
+                    "exec_count": 282,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/as": {
+                        "exec_count": 282,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 226,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/make": {
+                    "exec_count": 226,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gcc": {
+                        "exec_count": 226,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 45,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 45,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 110,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 47,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 63,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 79,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 35,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 44,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "b9b52923fa30d395b36ca07fe72088a3": {
+    "total_exec_events": 1979,
+    "distinct_ancestry_paths": 15,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/git": {
+                "exec_count": 263,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/make": {
+                "exec_count": 188,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/gcc": {
+                    "exec_count": 188,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/as": {
+                        "exec_count": 188,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 270,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/make": {
+                    "exec_count": 270,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gcc": {
+                        "exec_count": 270,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 39,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 39,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 63,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 31,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 32,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 69,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 30,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 39,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "c0ebd22fb9b5485da1e805a0e2dba92f": {
+    "total_exec_events": 2892,
+    "distinct_ancestry_paths": 14,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/python3": {
+                "exec_count": 303,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/sort": {
+                    "exec_count": 303,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 696,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/awk": {
+                    "exec_count": 332,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/python3": {
+                    "exec_count": 364,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gzip": {
+                        "exec_count": 364,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 48,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 48,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 93,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 43,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 50,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 124,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 65,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 59,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "c8cb48dfa95dc9c808979c5e15a6f694": {
+    "total_exec_events": 2434,
+    "distinct_ancestry_paths": 12,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/convert": {
+                "exec_count": 410,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/python3": {
+                "exec_count": 294,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/convert": {
+                    "exec_count": 294,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 453,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 59,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/node": {
+                    "exec_count": 394,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 140,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 70,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 70,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 125,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 64,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 61,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "d19c86a2eb1ded67df71071743241928": {
+    "total_exec_events": 3309,
+    "distinct_ancestry_paths": 14,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/python3": {
+                "exec_count": 365,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/sort": {
+                    "exec_count": 365,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 749,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/awk": {
+                    "exec_count": 312,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/python3": {
+                    "exec_count": 437,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gzip": {
+                        "exec_count": 437,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 53,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 53,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 137,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 64,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 73,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 132,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 63,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 69,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "da20b946602062621f118ed5c6d43bb3": {
+    "total_exec_events": 2390,
+    "distinct_ancestry_paths": 15,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/git": {
+                "exec_count": 247,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/make": {
+                "exec_count": 287,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/gcc": {
+                    "exec_count": 287,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/as": {
+                        "exec_count": 287,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 274,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/make": {
+                    "exec_count": 274,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gcc": {
+                        "exec_count": 274,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 52,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 52,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 96,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 49,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 47,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 82,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 39,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 43,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "de8b25c9a5fc5ed25e73f95d0d2ef1d9": {
+    "total_exec_events": 1976,
+    "distinct_ancestry_paths": 14,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/python3": {
+                "exec_count": 209,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/sort": {
+                    "exec_count": 209,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 485,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/awk": {
+                    "exec_count": 263,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/python3": {
+                    "exec_count": 222,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gzip": {
+                        "exec_count": 222,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 44,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 44,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 62,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 26,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 36,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 77,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 36,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 41,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "e494302ec2af1b55ce49eba94d3b78a7": {
+    "total_exec_events": 2499,
+    "distinct_ancestry_paths": 15,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/git": {
+                "exec_count": 339,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/make": {
+                "exec_count": 339,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/gcc": {
+                    "exec_count": 339,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/as": {
+                        "exec_count": 339,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 213,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/make": {
+                    "exec_count": 213,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gcc": {
+                        "exec_count": 213,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 58,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 58,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 88,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 47,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 41,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 106,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 43,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 63,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ea4919816d6b153f8880d7d716c1895b": {
+    "total_exec_events": 2234,
+    "distinct_ancestry_paths": 14,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/python3": {
+                "exec_count": 349,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/sort": {
+                    "exec_count": 349,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 462,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/awk": {
+                    "exec_count": 276,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/python3": {
+                    "exec_count": 186,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gzip": {
+                        "exec_count": 186,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 42,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 42,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 77,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 36,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 41,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 94,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 53,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 41,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ec9e054561e72efb5fd1bdf2dbfdbe9e": {
+    "total_exec_events": 2023,
+    "distinct_ancestry_paths": 12,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/convert": {
+                "exec_count": 329,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/python3": {
+                "exec_count": 272,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/convert": {
+                    "exec_count": 272,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 349,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 55,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/node": {
+                    "exec_count": 294,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 117,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 56,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 61,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 109,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 48,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 61,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "f405bdd973ca8e13ee83dfed3b5e92d6": {
+    "total_exec_events": 3099,
+    "distinct_ancestry_paths": 14,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/python3": {
+                "exec_count": 319,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/sort": {
+                    "exec_count": 319,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 746,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/awk": {
+                    "exec_count": 405,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/python3": {
+                    "exec_count": 341,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gzip": {
+                        "exec_count": 341,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 67,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 67,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 118,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 55,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 63,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 129,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 66,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 63,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "fa84ea897da2db8f11df6446a1fd47cb": {
+    "total_exec_events": 3028,
+    "distinct_ancestry_paths": 14,
+    "tree": {
+      "/usr/bin/systemd": {
+        "exec_count": 0,
+        "is_initial": true,
+        "children": {
+          "/usr/bin/bash": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {}
+          },
+          "/usr/bin/cron": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/python3": {
+                "exec_count": 213,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/sort": {
+                    "exec_count": 213,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              },
+              "/usr/bin/sh": {
+                "exec_count": 822,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/awk": {
+                    "exec_count": 396,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/python3": {
+                    "exec_count": 426,
+                    "is_initial": false,
+                    "children": {
+                      "/usr/bin/gzip": {
+                        "exec_count": 426,
+                        "is_initial": false,
+                        "children": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/python3": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/sh": {
+                "exec_count": 54,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/curl": {
+                    "exec_count": 54,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "/usr/bin/sh": {
+            "exec_count": 97,
+            "is_initial": false,
+            "children": {
+              "/usr/bin/find": {
+                "exec_count": 50,
+                "is_initial": false,
+                "children": {}
+              },
+              "/usr/bin/gzip": {
+                "exec_count": 47,
+                "is_initial": false,
+                "children": {}
+              }
+            }
+          },
+          "/usr/bin/sshd": {
+            "exec_count": 0,
+            "is_initial": true,
+            "children": {
+              "/usr/bin/bash": {
+                "exec_count": 115,
+                "is_initial": false,
+                "children": {
+                  "/usr/bin/id": {
+                    "exec_count": 73,
+                    "is_initial": false,
+                    "children": {}
+                  },
+                  "/usr/bin/ps": {
+                    "exec_count": 42,
+                    "is_initial": false,
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
