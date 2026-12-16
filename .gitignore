@@ -3,3 +3,7 @@
 
 # Local unzipped dataset (tracked as resources/decompress_first.zip)
 resources/dataset/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
