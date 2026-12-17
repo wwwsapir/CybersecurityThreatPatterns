@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 
+import numpy as np
 import pandas as pd
 
 from src.utils import assert_no_forbidden_features
@@ -43,3 +44,9 @@ def build_machine_distribution_matrix(
     counts_df = pd.DataFrame(rows, index=pd.Index(machines, name="machine_id"), columns=columns, dtype="int64")
     probs_df = counts_df.div(counts_df.sum(axis=1), axis=0)
     return counts_df, probs_df
+
+
+def to_hellinger_vectors(probs_df: pd.DataFrame) -> pd.DataFrame:
+    """Apply element-wise sqrt(p) so Euclidean distance equals sqrt(2) * Hellinger distance."""
+    assert_no_forbidden_features(probs_df.columns)
+    return np.sqrt(probs_df)
