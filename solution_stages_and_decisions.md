@@ -290,6 +290,35 @@ Using [src/anomaly_model.py](src/anomaly_model.py) (`beta = 1.0`), calibrated wi
 * **Huge clean-vs-anomalous margin:** Clean normal paths stay tightly within `0.9`–`4.6` bits across all groups, whereas unseen-hop and cross-group probe paths jump to `38`–`84` bits under the grouped model (while cross-group probes stay at `3.3`–`3.6` bits under the single-group baseline, confirming why grouping matters).
 * **Final refit hygiene:** After calibrating $\tau_g$ on Nov 1–5 → Nov 6–7, `fit_and_calibrate_scorer()` optionally refits transition counts on all 7 `reference` days while keeping those exact calibrated $\tau_g$ thresholds fixed (per [assignment.md](assignment.md)).
 
+---
+
+## Stage 12: Automated Rule-Compliance Verification & Exploratory Evaluation on `development.events.jsonl`
+
+### 1. Automated Assignment-Rule Invariant Tests (`tests/test_invariants.py`)
+Ran `python3 -m tests.test_invariants` right after first training (completing the deferred check in [todo.md](todo.md))—all 4 tests passed:
+* **Forbidden-feature guardrail:** Confirmed all 7 banned identifier columns raise `ValueError` in `assert_no_forbidden_features()`.
+* **Identifier-invariance permutation test:** Randomly replaced all `machine_id`, `process_key`, and `event_id` values and shuffled `initial_processes.json` (preserving tree parent→child linkage and `group_id`)—verified **bit-for-bit identical** `anomaly_score`, `is_alert`, and `reason` across all `20,132` holdout events, plus clustering `ARI = 1.0000`.
+* **Strict causality prefix test (`No future information`):** Truncated raw holdout events at 10%, 50%, and 90% prefixes and verified **bit-for-bit identical** scores and alerts for all events at or before each cutoff.
+* **Frozen-model test:** Confirmed zero mutation to learned transition counts, totals, vocabulary size, or thresholds after scoring `20,132` events.
+
+### 2. Exploratory Evaluation on `development.events.jsonl` (`20,272` `exec` events)
+Scored `development.events.jsonl` with both frozen models (`beta = 1.0`, thresholds calibrated on Nov 6–7, counts refitted on Nov 1–7 with fixed $\tau_g$)—strictly for design verification, zero training on `development`:
+* **Alert counts & overlap:**
+  * **Grouped ($K = 3$):** **`183` alerts** (`0.903%`), scores **`25.46`–`86.75` bits** vs. non-alerts **`0.90`–`4.60` bits** (a **20.9-bit empty gap** around the `~6.58`-bit thresholds).
+  * **Single-Group Baseline ($K = 1$):** **`57` alerts** (`0.281%`), scores **`30.81`–`30.83` bits** vs. non-alerts `2.54`–`4.54` bits.
+  * **Overlap:** `57` both alert, **`126` Grouped-only** (`68.9%` of grouped alerts completely missed by Baseline), `0` Baseline-only.
+* **Three distinct anomaly classes uncovered:**
+  1. **Globally unseen 1-hop `parent -> child` (`22` alerts, both models):** `systemd -> sshd -> gcc`.
+  2. **Globally unseen deeper-ancestry chain (`35` alerts, both models — would be missed by a 1-hop model):** `systemd -> python3 -> sh -> gzip` (every 1-hop edge is normal fleet-wide; only grandparent `python3` exposes it).
+  3. **Cross-group workload anomalies (`126` alerts, Grouped ONLY):** Build/Cron/App chains executing on the wrong server role (`28.4`–`86.7` bits in Grouped vs. `2.54`–`3.68` bits in Baseline).
+* **Checks for drift / new normal machine group & temporal blind spots:**
+  * **No workload shift or 4th normal group:** Every machine's `JSD(reference -> development)` stayed in `0.0658`–`0.1095` (normal within-group variance, vs. `0.86`–`0.91` between roles), with >98.5% of every host's events matching its `reference` role.
+  * **No rate/burst blind spots:** Daily `dev/ref` rate ratio `0.81`–`1.21` (median `1.002`); 5-min (`4–6`) and 1-hr (`12–19` vs. `12–22`) max root-job bursts match `reference`—confirming Option A needs no extra burst term.
+* **Saved visual plots & alert tables (`benchmarks/development_set/`, via [src/plot_development_scores.py](src/plot_development_scores.py)):**
+  * 2D PCA scatter plots of `development` `exec` events embedded via reference-fitted 3D group-surprisal vectors (`82.6%` variance explained): `development_exec_pca_2d_k3.svg` (`183` red alerts) and `development_exec_pca_2d_k1.svg` (`57` red alerts).
+  * Separate alert-vector CSVs: `development_alert_vectors_k3.csv` (`183` rows) and `development_alert_vectors_k1.csv` (`57` rows).
+
+
 
 
 
