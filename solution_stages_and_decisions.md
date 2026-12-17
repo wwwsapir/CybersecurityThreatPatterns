@@ -292,17 +292,25 @@ Using [src/anomaly_model.py](src/anomaly_model.py) (`beta = 1.0`), calibrated wi
 
 ---
 
-## Stage 12: Automated Rule-Compliance Verification & Exploratory Evaluation on `development.events.jsonl`
+## Stage 12: Automated Rule-Compliance Verification (`tests/test_invariants.py`)
 
-### 1. Automated Assignment-Rule Invariant Tests (`tests/test_invariants.py`)
-Ran `python3 -m tests.test_invariants` right after first training (completing the deferred check in [todo.md](todo.md))—all 4 tests passed:
+### Goal
+Verify mathematically that our data loader, clustering, and first trained anomaly model obey every hard rule in [assignment.md](assignment.md) before touching `development.events.jsonl` (completing the deferred `After the first training` check in [todo.md](todo.md)).
+
+### Tests Executed (`python3 -m tests.test_invariants`) — All Passed
 * **Forbidden-feature guardrail:** Confirmed all 7 banned identifier columns raise `ValueError` in `assert_no_forbidden_features()`.
 * **Identifier-invariance permutation test:** Randomly replaced all `machine_id`, `process_key`, and `event_id` values and shuffled `initial_processes.json` (preserving tree parent→child linkage and `group_id`)—verified **bit-for-bit identical** `anomaly_score`, `is_alert`, and `reason` across all `20,132` holdout events, plus clustering `ARI = 1.0000`.
 * **Strict causality prefix test (`No future information`):** Truncated raw holdout events at 10%, 50%, and 90% prefixes and verified **bit-for-bit identical** scores and alerts for all events at or before each cutoff.
 * **Frozen-model test:** Confirmed zero mutation to learned transition counts, totals, vocabulary size, or thresholds after scoring `20,132` events.
 
-### 2. Exploratory Evaluation on `development.events.jsonl` (`20,272` `exec` events)
-Scored `development.events.jsonl` with both frozen models (`beta = 1.0`, thresholds calibrated on Nov 6–7, counts refitted on Nov 1–7 with fixed $\tau_g$)—strictly for design verification, zero training on `development`:
+---
+
+## Stage 13: Exploratory Evaluation & Visualization on `development.events.jsonl`
+
+### Goal
+Evaluate both frozen models (`Grouped K = 3` and `Baseline K = 1`, fitted & calibrated strictly on `reference`, zero training on `development`) on `development.events.jsonl` (`20,272` `exec` events) to validate design choices, inspect alert quality, and compare grouped vs. baseline detection.
+
+### Results & Artifacts (`benchmarks/development_set/`, via [src/plot_development_scores.py](src/plot_development_scores.py))
 * **Alert counts & overlap:**
   * **Grouped ($K = 3$):** **`183` alerts** (`0.903%`), scores **`25.46`–`86.75` bits** vs. non-alerts **`0.90`–`4.60` bits** (a **20.9-bit empty gap** around the `~6.58`-bit thresholds).
   * **Single-Group Baseline ($K = 1$):** **`57` alerts** (`0.281%`), scores **`30.81`–`30.83` bits** vs. non-alerts `2.54`–`4.54` bits.
@@ -311,12 +319,49 @@ Scored `development.events.jsonl` with both frozen models (`beta = 1.0`, thresho
   1. **Globally unseen 1-hop `parent -> child` (`22` alerts, both models):** `systemd -> sshd -> gcc`.
   2. **Globally unseen deeper-ancestry chain (`35` alerts, both models — would be missed by a 1-hop model):** `systemd -> python3 -> sh -> gzip` (every 1-hop edge is normal fleet-wide; only grandparent `python3` exposes it).
   3. **Cross-group workload anomalies (`126` alerts, Grouped ONLY):** Build/Cron/App chains executing on the wrong server role (`28.4`–`86.7` bits in Grouped vs. `2.54`–`3.68` bits in Baseline).
-* **Checks for drift / new normal machine group & temporal blind spots:**
-  * **No workload shift or 4th normal group:** Every machine's `JSD(reference -> development)` stayed in `0.0658`–`0.1095` (normal within-group variance, vs. `0.86`–`0.91` between roles), with >98.5% of every host's events matching its `reference` role.
-  * **No rate/burst blind spots:** Daily `dev/ref` rate ratio `0.81`–`1.21` (median `1.002`); 5-min (`4–6`) and 1-hr (`12–19` vs. `12–22`) max root-job bursts match `reference`—confirming Option A needs no extra burst term.
-* **Saved visual plots & alert tables (`benchmarks/development_set/`, via [src/plot_development_scores.py](src/plot_development_scores.py)):**
+* **Analyst-facing `reason` upgrade ([src/anomaly_model.py](src/anomaly_model.py)):** After inspecting the initial alert CSVs, upgraded `reason` strings (using only frozen `reference` counts, zero change to scores/alerts, re-verified by `tests.test_invariants`) so every alert explicitly classifies **Cross-group anomaly** (naming the normal peer group), **Globally unseen parent->child**, or **Globally unseen deeper ancestry**, and labels $K = 1$ explicitly as `single-group baseline (K=1)`.
+* **Saved visual plots & separate alert CSVs in `benchmarks/development_set/`:**
   * 2D PCA scatter plots of `development` `exec` events embedded via reference-fitted 3D group-surprisal vectors (`82.6%` variance explained): `development_exec_pca_2d_k3.svg` (`183` red alerts) and `development_exec_pca_2d_k1.svg` (`57` red alerts).
   * Separate alert-vector CSVs: `development_alert_vectors_k3.csv` (`183` rows) and `development_alert_vectors_k1.csv` (`57` rows).
+
+---
+
+## Stage 14: Checking Whether `development` Alerts Reflect a New Normal Machine Group or Drift
+
+### Goal
+Because `development.events.jsonl` occurs *after* `reference` (Nov 8–9), explicitly test the operational hypothesis that repeated alerts might reflect a **new normal machine group**, a host changing roles, or temporal/burst drift rather than true isolated anomalies.
+
+### Quantitative Checks
+1. **Per-machine distribution shift (`JSD(reference -> development)`):**
+   * Across all 30 machines, `JSD(reference -> development)` stayed in **`0.0658`–`0.1095`**—indistinguishable from normal within-group sampling jitter (`0.08` mean) and far below cross-workload JSD (`0.86`–`0.91`).
+   * Every host kept **>98.5%** of its `reference` workload; alerts were only `4`–`10` `exec` events out of `520`–`852` per host (`0.9%`). **Conclusion:** no machine changed roles and no 4th normal group emerged.
+2. **Fleet-wide benign-drift triage note (suspected false positive candidate):**
+   * Unlike isolated cross-group chains, `systemd -> python3 -> sh -> gzip` appeared across **`24/30` hosts** (`35` events, ~1–2 per host across all 3 groups). While structurally a clear deeper-ancestry violation, its broad fleet-wide distribution makes it the primary candidate to flag as a ***suspected* false positive** (e.g., newly deployed compression task) if labels were available.
+3. **Non-ancestry (rate / burst) blind-spot check:**
+   * Daily `dev/ref` volume ratios stayed in `0.81`–`1.21` (`median = 1.002`).
+   * Max 5-minute root-job bursts (`4`–`6` in both `reference` and `development`) and max 1-hour bursts (`12`–`19` vs. `12`–`22` in `reference`) showed zero rate anomalies.
+   * **Design decision:** Lock in pure **Option A** (`ChainRuleTreeScorer`) without adding Option C's sliding-window burst term.
+
+---
+
+## Stage 15: Final Evaluation Scoring (`event_scores.csv` & `baseline_scores.csv`) & Contract Verification
+
+### Goal
+Run the frozen end-to-end pipeline ([src/main.py](src/main.py)) on `evaluation.events.jsonl` (`30,354` `exec` events, Nov 10–12) to produce the required submission CSVs and verify every deliverable contract automatically.
+
+### Results (`python3 -m src.main` & `python3 -m tests.test_invariants`)
+* **Deliverables verified (all 5 invariant & contract tests pass):**
+  * [machine_groups.csv](machine_groups.csv): `30` unique machines (`10 / 10 / 10`), exact columns `machine_id,group_id`.
+  * [event_scores.csv](event_scores.csv) & [baseline_scores.csv](baseline_scores.csv): exact `30,354` unique evaluation `exec` `event_id`s, finite scores, lowercase `true`/`false`, non-empty analyst-grade `reason`s, plus **strict causality prefix checks passed directly on `evaluation.events.jsonl`** (at 25% and 75%).
+* **Evaluation alert comparison (`30,354` `exec`s):**
+  * **Grouped ($K = 3$):** **`293` alerts** (`0.965%`), `25.46`–`86.75` bits vs. non-alerts `0.90`–`4.60` bits.
+  * **Single-Group Baseline ($K = 1$):** **`77` alerts** (`0.254%`), `30.81`–`30.83` bits vs. non-alerts `2.54`–`4.54` bits.
+  * **Overlap:** `77` both alert, **`216` Grouped-only** (`73.7%` of grouped alerts — **3.8×** more alerts surfaced by grouping), `0` Baseline-only.
+  * **Class breakdown:** `216` cross-group anomalies (Grouped-only), `48` globally unseen deeper-ancestry (`systemd -> python3 -> sh -> gzip`, `28/30` hosts — prime *suspected* false positive candidate if benign fleet rollout), and `29` globally unseen 1-hop `parent -> child` (`systemd -> sshd -> gcc`, `18/30` hosts).
+* **Evaluation drift / new-normal-group & burst check:**
+  * Per-machine `JSD(reference -> evaluation)` stayed in **`0.0691`–`0.1139`** (`median = 0.0901`), with only `6`–`17` alerts per host (`≤ 1.61%` of each host's `exec`s)—confirming no host switched roles and no 4th normal group appeared in `evaluation`.
+  * Daily `eval/ref` volume ratio `0.796`–`1.233` (`median = 1.009`), 5-min max bursts `4–6` (ref `4–6`), 1-hr max bursts `12–20` (ref `12–22`)—zero rate/burst anomalies missed.
+
 
 
 

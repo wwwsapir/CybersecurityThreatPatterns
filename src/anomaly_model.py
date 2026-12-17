@@ -10,7 +10,9 @@ Strict identifier-leakage boundary:
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 import math
+from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from src.utils import assert_no_forbidden_features, utc_date_to_us
@@ -48,6 +50,8 @@ class ChainRuleTreeScorer:
         self._ctx_counts: dict[int, dict[tuple[str, ...], Counter[str]]] = {}
         self._ctx_totals: dict[int, dict[tuple[str, ...], int]] = {}
         self._path_counts: dict[int, Counter[tuple[str, ...]]] = {}
+        self._global_edges: set[tuple[str, str]] = set()
+        self._group_labels: dict[int, str] = {}
         self._vocab_size: int = 1
         self._thresholds: dict[int, float] = {}
         self._is_fitted: bool = False
@@ -76,6 +80,7 @@ class ChainRuleTreeScorer:
         self._ctx_counts = defaultdict(lambda: defaultdict(Counter))
         self._ctx_totals = defaultdict(lambda: defaultdict(int))
         self._path_counts = defaultdict(Counter)
+        self._global_edges = set()
         vocab: set[str] = set()
 
         for g_raw, path, p_init in zip(group_ids, ancestry_paths, parent_is_initial):
@@ -84,6 +89,8 @@ class ChainRuleTreeScorer:
                 raise ValueError(f"Expected ancestry_path length >= 2, got {path!r}")
             vocab.update(path)
             self._path_counts[g][path] += 1
+            for t in range(1, len(path)):
+                self._global_edges.add((path[t - 1], path[t]))
 
             # Record the exec event's own transition (e_0..e_{d-1}) -> e_d.
             self._record_transition(g, path[:-1], path[-1])
@@ -104,8 +111,29 @@ class ChainRuleTreeScorer:
             g: dict(tmap) for g, tmap in self._ctx_totals.items()
         }
         self._path_counts = {g: Counter(pc) for g, pc in self._path_counts.items()}
+        self._group_labels = self._infer_group_labels()
         self._is_fitted = True
         return self
+
+    def _infer_group_labels(self) -> dict[int, str]:
+        """Assign clean human-readable labels strictly from each group's reference paths."""
+        if len(self._path_counts) == 1:
+            only_g = next(iter(self._path_counts))
+            return {only_g: "single-group baseline (K=1)"}
+
+        labels: dict[int, str] = {}
+        for g, pc in sorted(self._path_counts.items()):
+            top_path = pc.most_common(1)[0][0]
+            joined = " -> ".join(top_path)
+            if "/cron" in joined:
+                labels[g] = f"group {g} (Cron/ETL)"
+            elif "/node" in joined or "/convert" in joined or "/python3 -> /usr/bin/sh" in joined:
+                labels[g] = f"group {g} (App/Media)"
+            elif "/bash -> /usr/bin/git" in joined or "/make" in joined:
+                labels[g] = f"group {g} (Build/CI)"
+            else:
+                labels[g] = f"group {g}"
+        return labels
 
     def conditional_prob(
         self,
@@ -168,32 +196,70 @@ class ChainRuleTreeScorer:
             hop_details, key=lambda item: item[2]
         )
         path_cnt = self._path_counts[g].get(ancestry_path, 0)
+        g_label = self._group_labels.get(g, f"group {g}")
 
         if is_alert:
-            if worst_tot == 0:
-                reason = (
-                    f"Unseen prefix {_short_chain(worst_ctx)} -> {_short_exe(worst_target)} "
-                    f"in group {g} (path unseen in ref; worst hop={worst_bits:.2f}b, total={total_bits:.2f}b)"
+            other_groups = [
+                og
+                for og, pc in sorted(self._path_counts.items())
+                if og != g and pc.get(ancestry_path, 0) > 0
+            ]
+            unseen_1hop = [
+                item
+                for item in hop_details
+                if (item[0][-1], item[1]) not in self._global_edges
+            ]
+
+            if path_cnt == 0 and other_groups:
+                other_desc = ", ".join(
+                    self._group_labels.get(og, f"group {og}") for og in other_groups
                 )
-            elif worst_cnt == 0:
-                normal_kids = [
-                    _short_exe(k)
-                    for k, _ in self._ctx_counts[g][worst_ctx].most_common(4)
-                ]
                 reason = (
-                    f"Unseen transition {_short_chain(worst_ctx)} -> {_short_exe(worst_target)} "
-                    f"in group {g} (peers run: {', '.join(normal_kids)}; "
-                    f"worst hop={worst_bits:.2f}b, total={total_bits:.2f}b)"
+                    f"Cross-group anomaly in {g_label}: {_short_chain(ancestry_path)} "
+                    f"is unseen here (normal in {other_desc}; score={total_bits:.2f}b)"
+                )
+            elif path_cnt == 0 and unseen_1hop:
+                u_ctx, u_target, _, _, u_tot = max(unseen_1hop, key=lambda item: item[2])
+                p_short = _short_exe(u_ctx[-1])
+                c_short = _short_exe(u_target)
+                if u_tot > 0:
+                    normal_kids = [
+                        _short_exe(k)
+                        for k, _ in self._ctx_counts[g][u_ctx].most_common(4)
+                    ]
+                    peer_note = f"{g_label} peers under {_short_chain(u_ctx)} run: {', '.join(normal_kids)}"
+                else:
+                    peer_note = f"prefix {_short_chain(u_ctx)} unseen in {g_label}"
+                reason = (
+                    f"Globally unseen parent->child {p_short}->{c_short} in "
+                    f"{_short_chain(ancestry_path)} ({peer_note}; score={total_bits:.2f}b)"
+                )
+            elif path_cnt == 0:
+                p_short = _short_exe(worst_ctx[-1])
+                c_short = _short_exe(worst_target)
+                if worst_tot > 0:
+                    normal_kids = [
+                        _short_exe(k)
+                        for k, _ in self._ctx_counts[g][worst_ctx].most_common(4)
+                    ]
+                    peer_note = (
+                        f"{p_short}->{c_short} exists elsewhere, but "
+                        f"{_short_chain(worst_ctx)} only runs: {', '.join(normal_kids)}"
+                    )
+                else:
+                    peer_note = f"prefix {_short_chain(worst_ctx)} unseen in {g_label}"
+                reason = (
+                    f"Globally unseen deeper ancestry {_short_chain(worst_ctx)} -> {c_short} "
+                    f"in {g_label} ({peer_note}; score={total_bits:.2f}b)"
                 )
             else:
                 reason = (
                     f"Rare transition {_short_chain(worst_ctx)} -> {_short_exe(worst_target)} "
-                    f"in group {g} (seen {worst_cnt}/{worst_tot} in ref; "
-                    f"worst hop={worst_bits:.2f}b, total={total_bits:.2f}b)"
+                    f"in {g_label} (seen {worst_cnt}/{worst_tot} in ref; score={total_bits:.2f}b)"
                 )
         else:
             reason = (
-                f"Normal for group {g}: {_short_chain(ancestry_path)} "
+                f"Normal for {g_label}: {_short_chain(ancestry_path)} "
                 f"(seen {path_cnt}x in ref; score={total_bits:.2f}b)"
             )
 
@@ -331,3 +397,41 @@ def fit_and_calibrate_scorer(
         "refit_all_reference": refit_all_reference,
     }
     return scorer, summary
+
+
+def save_event_scores(
+    scores_df: pd.DataFrame,
+    output_path: str | Path,
+) -> Path:
+    """Validate deliverable schema and save event_scores.csv / baseline_scores.csv.
+
+    Enforces exact columns ['event_id', 'anomaly_score', 'is_alert', 'reason'],
+    unique event_ids, finite scores, lowercase 'true'/'false' booleans, and
+    non-empty reasons.
+    """
+    expected_cols = ["event_id", "anomaly_score", "is_alert", "reason"]
+    if list(scores_df.columns) != expected_cols:
+        raise ValueError(f"Expected columns {expected_cols}, got {list(scores_df.columns)}")
+    if scores_df["event_id"].isna().any() or scores_df["event_id"].nunique() != len(scores_df):
+        raise ValueError("event_id must be non-null and unique")
+
+    score_vals = scores_df["anomaly_score"].to_numpy(dtype=np.float64)
+    if not np.all(np.isfinite(score_vals)):
+        raise ValueError("anomaly_score contains non-finite values")
+
+    reasons = scores_df["reason"].astype(str)
+    if (reasons.str.strip() == "").any() or scores_df["reason"].isna().any():
+        raise ValueError("reason must be non-empty for every row")
+
+    out_df = pd.DataFrame(
+        {
+            "event_id": scores_df["event_id"].astype(str),
+            "anomaly_score": score_vals,
+            "is_alert": ["true" if bool(v) else "false" for v in scores_df["is_alert"]],
+            "reason": reasons,
+        }
+    )
+    out = Path(output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out_df.to_csv(out, index=False, float_format="%.6f")
+    return out

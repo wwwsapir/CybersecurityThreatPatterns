@@ -15,6 +15,8 @@ Verifies:
 """
 
 import copy
+import csv
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -23,8 +25,11 @@ from src.anomaly_model import fit_and_calibrate_scorer, score_exec_dataframe
 from src.clustering import adjusted_rand_index, fit_machine_groups
 from src.process_tree import enrich_exec_events
 from src.utils import (
+    DEFAULT_DATA_DIR,
     FORBIDDEN_FEATURE_COLS,
+    REPO_ROOT,
     assert_no_forbidden_features,
+    load_events_df,
     load_training_data,
     utc_date_to_us,
 )
@@ -218,17 +223,87 @@ def test_frozen_model(
     print(f"[PASS] Frozen-model test: zero parameter changes after scoring {len(cal_df):,} events.")
 
 
+def test_deliverable_contracts(
+    initial_df: pd.DataFrame,
+    ref_exec_df: pd.DataFrame,
+    m2g: dict[str, int],
+) -> None:
+    """Verify machine_groups.csv, event_scores.csv, baseline_scores.csv, and eval causality."""
+    # 1. machine_groups.csv contract
+    mg_path = REPO_ROOT / "machine_groups.csv"
+    mg_df = pd.read_csv(mg_path)
+    assert list(mg_df.columns) == ["machine_id", "group_id"]
+    assert len(mg_df) == 30
+    assert set(mg_df["machine_id"]) == set(initial_df["machine_id"].unique())
+    assert not mg_df.isna().any().any()
+
+    # 2. Load expected evaluation exec event_ids
+    eval_raw = load_events_df(DEFAULT_DATA_DIR / "evaluation.events.jsonl")
+    eval_exec = enrich_exec_events(initial_df, eval_raw)
+    expected_ids = set(eval_exec.index.tolist())
+    assert len(expected_ids) == 30_354
+
+    # 3. Validate both event_scores.csv and baseline_scores.csv (raw CSV strings too!)
+    for fname in ("event_scores.csv", "baseline_scores.csv"):
+        fpath = REPO_ROOT / fname
+        assert fpath.exists(), f"Missing deliverable {fname}"
+        with fpath.open("r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            assert reader.fieldnames == ["event_id", "anomaly_score", "is_alert", "reason"]
+            seen_ids: set[str] = set()
+            row_count = 0
+            for row in reader:
+                row_count += 1
+                eid = row["event_id"]
+                assert eid not in seen_ids, f"Duplicate event_id {eid} in {fname}"
+                seen_ids.add(eid)
+                val = float(row["anomaly_score"])
+                assert np.isfinite(val), f"Non-finite anomaly_score in {fname}: {row['anomaly_score']}"
+                assert row["is_alert"] in {"true", "false"}, (
+                    f"Invalid boolean {row['is_alert']!r} in {fname} (must be lowercase true/false)"
+                )
+                assert row["reason"].strip() != "", f"Empty reason in {fname}"
+            assert row_count == 30_354, f"Expected 30,354 rows in {fname}, got {row_count}"
+            assert seen_ids == expected_ids, f"event_id set mismatch in {fname}"
+
+    # 4. Strict causality prefix test on evaluation.events.jsonl itself (25% and 75%)
+    scorer, _ = fit_and_calibrate_scorer(ref_exec_df, m2g, refit_all_reference=True)
+    full_scores = score_exec_dataframe(scorer, eval_exec, m2g)
+    for frac in (0.25, 0.75):
+        t_cut = int(eval_raw["timestamp_us"].iloc[int(len(eval_raw) * frac)])
+        prefix_raw = eval_raw[eval_raw["timestamp_us"] <= t_cut]
+        prefix_exec = enrich_exec_events(initial_df, prefix_raw)
+        prefix_scores = score_exec_dataframe(scorer, prefix_exec, m2g)
+        matching = full_scores[full_scores["event_id"].isin(prefix_scores["event_id"])]
+        assert matching["event_id"].tolist() == prefix_scores["event_id"].tolist()
+        assert np.array_equal(
+            matching["anomaly_score"].to_numpy(),
+            prefix_scores["anomaly_score"].to_numpy(),
+        )
+        assert np.array_equal(
+            matching["is_alert"].to_numpy(),
+            prefix_scores["is_alert"].to_numpy(),
+        )
+
+    print(
+        "[PASS] Deliverable contracts (machine_groups.csv=30, event_scores.csv=30,354, "
+        "baseline_scores.csv=30,354, lowercase true/false, finite scores, eval prefix causality)."
+    )
+
+
 def main() -> None:
     test_forbidden_feature_guardrail()
     initial_df, ref_df = load_training_data()
     ref_exec_df = enrich_exec_events(initial_df, ref_df)
-    groups_df = pd.read_csv("machine_groups.csv")
+    groups_df = pd.read_csv(REPO_ROOT / "machine_groups.csv")
     m2g = dict(zip(groups_df["machine_id"], groups_df["group_id"]))
 
     test_identifier_invariance(initial_df, ref_df, ref_exec_df, m2g)
     test_strict_causality_prefix(initial_df, ref_df, ref_exec_df, m2g)
     test_frozen_model(ref_exec_df, m2g)
-    print("\nALL 4 INVARIANT TESTS PASSED.")
+    if (REPO_ROOT / "event_scores.csv").exists() and (REPO_ROOT / "baseline_scores.csv").exists():
+        test_deliverable_contracts(initial_df, ref_exec_df, m2g)
+    print("\nALL INVARIANT & CONTRACT TESTS PASSED.")
 
 
 if __name__ == "__main__":
