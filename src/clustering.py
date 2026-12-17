@@ -1,6 +1,7 @@
 """Machine behavioral profile construction, Hellinger K-Means, and JSD validation."""
 
 from collections import Counter, defaultdict
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -348,3 +349,50 @@ def adjusted_rand_index(labels_a: np.ndarray, labels_b: np.ndarray) -> float:
     if denom == 0.0:
         return 1.0 if sum_comb_ij == expected else 0.0
     return float((sum_comb_ij - expected) / denom)
+
+
+def fit_machine_groups(
+    reference_exec_df: pd.DataFrame,
+    k: int = 3,
+    *,
+    n_init: int = 50,
+    seed: int = 42,
+) -> tuple[pd.DataFrame, np.ndarray, list[str]]:
+    """Group machines from reference exec events using Hellinger K-Means.
+
+    Returns (groups_df, centroids, path_columns) where groups_df has exact
+    columns ['machine_id', 'group_id'] sorted by machine_id.
+    """
+    _, probs_df = build_machine_distribution_matrix(reference_exec_df, "ancestry_path")
+    hellinger_df = to_hellinger_vectors(probs_df)
+    labels, centroids, _ = fit_hellinger_kmeans(
+        hellinger_df.to_numpy(),
+        k=k,
+        n_init=n_init,
+        seed=seed,
+    )
+    groups_df = pd.DataFrame(
+        {
+            "machine_id": probs_df.index.tolist(),
+            "group_id": labels.astype(int).tolist(),
+        }
+    )
+    return groups_df, centroids, list(probs_df.columns)
+
+
+def save_machine_groups(
+    groups_df: pd.DataFrame,
+    output_path: str | Path,
+) -> Path:
+    """Validate and save machine_groups.csv with exact columns machine_id,group_id."""
+    if list(groups_df.columns) != ["machine_id", "group_id"]:
+        raise ValueError(f"Expected columns ['machine_id', 'group_id'], got {list(groups_df.columns)}")
+    if groups_df["machine_id"].isna().any() or groups_df["group_id"].isna().any():
+        raise ValueError("machine_groups.csv cannot contain null values")
+    if groups_df["machine_id"].nunique() != len(groups_df):
+        raise ValueError("Duplicate machine_id rows detected")
+
+    out = Path(output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    groups_df.to_csv(out, index=False)
+    return out
