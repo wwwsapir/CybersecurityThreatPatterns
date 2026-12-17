@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 
 from src.clustering import build_machine_distribution_matrix, to_hellinger_vectors
-from src.main import DEFAULT_DATA_DIR, REPO_ROOT, load_training_data
 from src.process_tree import enrich_exec_events
+from src.utils import DEFAULT_DATA_DIR, REPO_ROOT, load_training_data
 
 DEFAULT_OUTPUT_PATH = REPO_ROOT / "benchmarks" / "paths_hellinger_dist_clustering_references.csv"
 

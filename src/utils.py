@@ -1,10 +1,14 @@
 """Shared constants, guardrails, and data loaders for the Process Behaviour Assignment."""
 
 from collections.abc import Iterable
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 
 import pandas as pd
+
+REPO_ROOT: Path = Path(__file__).resolve().parent.parent
+DEFAULT_DATA_DIR: Path = REPO_ROOT / "resources" / "dataset"
 
 # ---------------------------------------------------------------------------
 # Column Governance (per assignment.md: "No identifiers as features")
@@ -83,6 +87,18 @@ def assert_no_forbidden_features(feature_cols: Iterable[str]) -> None:
         )
 
 
+def utc_date_to_us(year: int, month: int, day: int) -> int:
+    """Convert a UTC midnight date (YYYY-MM-DD 00:00:00 UTC) to Unix microseconds."""
+    return int(datetime(year, month, day, 0, 0, 0, tzinfo=timezone.utc).timestamp() * 1_000_000)
+
+
+def format_feature_key(value: object) -> str:
+    """Format a scalar or ordered path tuple into a canonical string label."""
+    if isinstance(value, tuple):
+        return " -> ".join(str(part) for part in value)
+    return str(value)
+
+
 def load_events_df(
     path: str | Path,
     *,
@@ -141,3 +157,17 @@ def load_data_df(
         f"Unsupported tabular dataset file: {file_path.name}. "
         "Expected *.events.jsonl or initial_processes.json."
     )
+
+
+def load_training_data(
+    data_dir: Path = DEFAULT_DATA_DIR,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Load only the files permitted for model training and grouping.
+
+    Per assignment.md, only initial_processes.json (root process tree state)
+    and reference.events.jsonl (normal-only period) may be used for fitting
+    machine groups, model parameters, and the alert threshold.
+    """
+    initial_processes_df = load_initial_processes_df(data_dir / "initial_processes.json")
+    reference_events_df = load_events_df(data_dir / "reference.events.jsonl")
+    return initial_processes_df, reference_events_df
