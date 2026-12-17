@@ -25,11 +25,11 @@ def enrich_exec_events(
     """
     # Live process table keyed by (machine_id, process_key) -> (parent_process_key, executable)
     live_procs: dict[tuple[str, str], tuple[str, str]] = {}
+    initial_keys: set[tuple[str, str]] = set()
     for row in initial_processes_df.itertuples(index=False):
-        live_procs[(row.machine_id, row.process_key)] = (
-            row.parent_process_key,
-            row.executable,
-        )
+        key = (row.machine_id, row.process_key)
+        live_procs[key] = (row.parent_process_key, row.executable)
+        initial_keys.add(key)
 
     event_ids: list[str] = []
     timestamps: list[int] = []
@@ -39,6 +39,7 @@ def enrich_exec_events(
     grandparent_executables: list[str] = []
     ancestry_paths: list[tuple[str, ...]] = []
     depths: list[int] = []
+    parent_is_initial: list[bool] = []
 
     for row in events_df.itertuples(index=True):
         m = row.machine_id
@@ -86,6 +87,7 @@ def enrich_exec_events(
             )
             ancestry_paths.append(ancestry)
             depths.append(len(ancestry) - 1)
+            parent_is_initial.append((m, ppk_str) in initial_keys)
         elif et == "exit":
             live_procs.pop(pk, None)
         else:
@@ -101,10 +103,12 @@ def enrich_exec_events(
             "grandparent_executable": grandparent_executables,
             "ancestry_path": ancestry_paths,
             "depth": depths,
+            "parent_is_initial": parent_is_initial,
         }
     )
     df["timestamp_us"] = df["timestamp_us"].astype("int64")
     df["depth"] = df["depth"].astype("int64")
+    df["parent_is_initial"] = df["parent_is_initial"].astype(bool)
     return df.set_index("event_id", verify_integrity=True)
 
 

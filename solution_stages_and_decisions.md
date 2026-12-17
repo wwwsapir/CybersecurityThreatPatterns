@@ -244,6 +244,54 @@ Executed via [src/plot_hierarchical_check.py](src/plot_hierarchical_check.py) on
   * `jsd_distance_heatmap.svg` — reordered `30 × 30` JSD matrix displaying three crisp `10 × 10` diagonal blocks
   * `hierarchical_jsd_merges.csv` — full 29-step merge-distance log
 
+---
+
+## Stage 10: Anomaly-Scoring Model Choice (Chain-Rule Tree Surprisal)
+
+### Goal
+Select a statistical anomaly-scoring model for individual `exec` events that incorporates both parent–child relationships and deeper ancestry, adapts cleanly per machine group ($K = 3$) and for the single-group baseline ($K = 1$), respects strict causality, and produces clear, security-analyst-friendly `reason` explanations.
+
+### Options Evaluated
+* **Option A (Chosen) — Exact Chain-Rule Tree Surprisal with Recursive Dirichlet Backoff:** Exact joint negative log-likelihood along the process tree branch with 1 smoothing hyperparameter ($\beta = 1.0$). Zero double-counting, minimal depth bias (since deeper normal transitions in `reference` are ~100% deterministic, contributing ~0 bits), natural severity ranking by *where* the ancestry breaks, and direct per-hop `reason` attribution.
+* **Option B (Rejected) — Multi-Level Additive Surprisal (`full_path` + `(gp, p, c)` + `(p, c)`):** Simpler, but double-counts correlated levels (`parent -> child` is nested inside `full_path`) and requires arbitrary combining weights.
+* **Option C (Deferred unless needed) — Ancestry Surprisal + Causal Sliding-Window Burst Score:** Adds window-size and weighting hyperparameters and risks false alerts from benign ±15% daily volume jitter. Better to validate pure ancestry first and only add a causal rate term if `development` reveals burst anomalies that ancestry misses.
+* **Black-box tabular models (Rejected — Isolation Forest / One-Class SVM):** On 25 discrete normal paths per fleet, one-hot + tree-based outlier detectors introduce random-seed variance, poor discrete zero-count calibration, and opaque scores that hinder analyst triage.
+
+### Chosen Model Specification
+* **Per-group score (in bits, higher = more anomalous):** For an `exec` event with full ancestry $(e_0, e_1, \dots, e_d)$ ($e_0 = \text{/usr/bin/systemd}$) on a machine in group $g$:
+  $$S_g(e_0 \to \dots \to e_d) = \sum_{t=1}^{d} -\log_2 \hat{P}_g\!\left(e_t \mid e_0, \dots, e_{t-1}\right)$$
+* **Root-daemon entry ($t = 1$):** Because the 4 non-`systemd` initial daemons (`cron`, `bash`, `python3`, `sshd`) never emit `exec` events themselves, we count the root activation $(e_0) \to e_1$ once per direct root job—ensuring wrong-role root daemons (e.g., `systemd -> bash` on a Cron/ETL host) are penalized right from hop 1.
+* **Recursive Dirichlet backoff ($\beta = 1.0$):**
+  $$\hat{P}_g(e_t \mid c) = \frac{\text{count}_g(c, e_t) + \beta \cdot \hat{P}_g\!\left(e_t \mid \text{suffix}(c)\right)}{\text{count}_g(c) + \beta}$$
+  backing off recursively from full prefix → `(grandparent, parent)` → `parent` → group marginal → uniform prior over `train_vocab + <UNSEEN>`.
+* **Explainability (`reason`):** Identifies the highest-surprisal hop $t^*$ along the chain and reports both the unexpected transition and the normal peer children observed under that context in group $g$.
+* **Per-group threshold calibration ($\tau_g$):** Fit model parameters strictly on `reference` Days 1–5 (`Nov 1–5`); calibrate an independent threshold $\tau_g$ for each group $g$ from its held-back clean Days 6–7 (`Nov 6–7`) scores (no fixed anomaly percentage assumption). Apply the **exact same fitting and threshold calibration procedure** to the single-group baseline ($K = 1$).
+
+---
+
+## Stage 11: First Training (`Nov 1–5`) & Per-Group Threshold Calibration (`Nov 6–7`)
+
+### Goal
+Fit both the **Grouped ($K = 3$)** and **Single-Group Baseline ($K = 1$)** `ChainRuleTreeScorer` models strictly on `reference` Days 1–5 (`50,698` `exec`s), measure their clean out-of-sample score distributions on Days 6–7 (`20,132` `exec`s), and lock in a justified, label-free threshold calibration rule without assuming any fixed percentage of anomalies.
+
+### Clean Holdout (Nov 6–7) Score Distributions & Calibrated Thresholds
+Using [src/anomaly_model.py](src/anomaly_model.py) (`beta = 1.0`), calibrated with the identical rule $\tau_g = \max(\text{clean\_holdout\_scores}_g) + 2.0\text{ bits}$ (an event alerts only if it is at least $4\times$ less probable than the rarest normal event observed on clean holdout days):
+
+| Model / Group | Holdout `n` | Min (bits) | Median (bits) | Max (bits) | Calibrated $\tau_g$ (`max + 2.0b`) | Clean Holdout False Alerts |
+|---|---:|---:|---:|---:|---:|---:|
+| **Grouped — Group 0 (Cron/ETL)** | 7,190 | `0.899` | `1.920` | `4.580` | **`6.580`** | `0` |
+| **Grouped — Group 1 (App/Media)** | 6,171 | `1.654` | `2.042` | `4.588` | **`6.588`** | `0` |
+| **Grouped — Group 2 (Build/CI)** | 6,771 | `1.904` | `2.006` | `4.568` | **`6.568`** | `0` |
+| **Baseline ($K = 1$, all 30 hosts)** | 20,132 | `2.554` | `3.533` | `4.532` | **`6.532`** | `0` |
+
+### Why This Calibration Rule Is Defensible
+* **No fixed anomaly-rate assumption:** Thresholds derive strictly from the clean holdout tail plus an explicit probability-ratio safety margin ($2.0\text{ bits} = 4\times$), not a top-$k\%$ cutoff.
+* **Per-group calibration, fair baseline:** Every group gets its own $\tau_g$ from its own clean Nov 6–7 distribution, and the single-group baseline ($K = 1$) uses the exact same `fit_and_calibrate_scorer()` function and `+ 2.0 bits` rule.
+* **Huge clean-vs-anomalous margin:** Clean normal paths stay tightly within `0.9`–`4.6` bits across all groups, whereas unseen-hop and cross-group probe paths jump to `38`–`84` bits under the grouped model (while cross-group probes stay at `3.3`–`3.6` bits under the single-group baseline, confirming why grouping matters).
+* **Final refit hygiene:** After calibrating $\tau_g$ on Nov 1–5 → Nov 6–7, `fit_and_calibrate_scorer()` optionally refits transition counts on all 7 `reference` days while keeping those exact calibrated $\tau_g$ thresholds fixed (per [assignment.md](assignment.md)).
+
+
+
 
 
 
