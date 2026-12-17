@@ -188,6 +188,63 @@ Select a production-ready clustering method to group the 30 machines by their `r
 * Because our fleet currently has only **$N = 30$ machines**, computing the full `30 × 30` pairwise **Jensen–Shannon Distance (JSD)** matrix and running deterministic **Agglomerative Hierarchical Clustering** (average linkage) takes <1 ms.
 * **Role in the pipeline:** Hierarchical + JSD does not require specifying $K$ upfront—it builds the full merge tree ($K = 30 \to 1$) and exposes the **merge-height jump** directly. We use it alongside silhouette scores over $K = 2..8$, multi-view checks (`executable`, `parent -> child`, `ancestry_path`), and Day 1–3 vs. Day 4–7 stability to independently confirm that our chosen $K$ and Hellinger K-Means assignments are not artifacts of initialization or spherical assumptions.
 
+---
+
+## Stage 7: Hellinger K-Means Fitting & Per-$K$ Sweep ($K = 2..8$)
+
+### Goal
+Generate the Hellinger-transformed machine vector table from `reference.events.jsonl` and fit multi-restart Hellinger K-Means across $K = 2..8$ so we can evaluate cluster compactness and separation quantitatively and visually.
+
+### Execution & Artifacts
+* **Hellinger feature matrix ([src/build_machine_vectors.py](src/build_machine_vectors.py)):** Exported the `30 × 25` $\sqrt{\mathbf{p}_m}$ matrix (indexed by `machine_id`, columns = all 25 ordered `ancestry_path` titles, L2 norm `1.000000` per row) to [benchmarks/paths_hellinger_dist_clustering_references.csv](benchmarks/paths_hellinger_dist_clustering_references.csv).
+* **Multi-restart K-Means sweep ([src/clustering.py](src/clustering.py), [src/audit_clustering.py](src/audit_clustering.py)):** Ran `fit_hellinger_kmeans()` (`k-means++`, `n_init = 50` restarts, `seed = 42`, pure `numpy`) for every $K \in \{2..8\}$, saving the full per-$K$ metrics (`min_inertia_sq_dist`, `total_dist_to_centroid`, `mean_dist_to_centroid`, Hellinger & JSD silhouette scores, and cross-method ARI) to [benchmarks/kmeans_result_per_k.csv](benchmarks/kmeans_result_per_k.csv).
+* **Visual graphs ([src/plot_clustering_benchmarks.py](src/plot_clustering_benchmarks.py)):** Generated zero-dependency vector `.svg` line charts (chosen over installing `matplotlib` globally outside a venv to preserve clean reproducibility):
+  * Combined 3×3 overview: [benchmarks/kmeans_result_per_k_overview.svg](benchmarks/kmeans_result_per_k_overview.svg)
+  * Per-metric line graphs directory: `benchmarks/k_graphs_per_metric/`
+
+---
+
+## Stage 8: Deciding on $K = 3$
+
+### Goal
+Select the final number of machine groups $K$ using convergent quantitative evidence rather than relying on a single metric or visual impression.
+
+### Quantitative Evidence (see `benchmarks/kmeans_result_per_k_overview.svg` & `benchmarks/k_graphs_per_metric/`)
+* **Sharp inertia elbow:** Minimum squared-distance inertia drops **98.1%** from $K = 2$ (`7.4708`, total dist `12.8569`) to **$K = 3$** (`0.1396`, total dist `1.8816`), then flattens out at $K = 4$ (`0.1172`) and beyond (`0.0979` → `0.0564`).
+* **Clear silhouette peak:** Peaks strongly at **$K = 3$** (`0.9226` Hellinger / `0.9080` JSD), compared to $K = 2$ (`0.6069` / `0.5956`), then drops steeply at $K = 4$ (`0.7025` / `0.6931`) and collapses to `0.51`–`0.29` for $K = 5..8$.
+* **Multi-view consistency at $K = 3$:** Clustering on `ancestry_path` (25 dims), `parent_child` (23 dims), and `executable` (16 dims) yields **`ARI = 1.0000`** across all views.
+* **Temporal stability at $K = 3$:** `ARI(Days 1–3 vs. Days 4–7) = 1.0000` and `ARI(Days 1–5 vs. All 7 days) = 1.0000`—confirming the 3 groups are time-invariant and have zero dependence on the Nov 6–7 holdout days.
+* **Interpretable workload personas (`10 / 10 / 10` hosts, overlapping daily rates with no hidden rate sub-clusters):**
+  * **Group 0 — Cron / ETL (`n = 10`, `273–473` execs/day):** `cron→sh`, `cron→sh→python3→gzip`, `cron→sh→awk`, `cron→python3→sort`
+  * **Group 1 — App / Media (`n = 10`, `240–371` execs/day):** `python3→sh→node`, `python3→convert`, `python3→python3→convert`
+  * **Group 2 — Build / CI (`n = 10`, `283–452` execs/day):** `bash→git`, `bash→make→gcc→as`, `bash→sh→make→gcc`
+
+### Interview Note
+Seeing 3 tree topologies in Stage 4 was only a **hypothesis** for $K = 3$—binary topologies alone can miss same-topology frequency sub-clusters ($K > 3$) or over-split nearly identical hosts that differ by one stray command ($K < 3$). Evaluating the continuous `30 × 25` probability distributions proved neither failure occurred.
+
+---
+
+## Stage 9: Independent $K$ Check with Agglomerative Hierarchical Clustering + JSD
+
+### Goal
+Independently verify both $K = 3$ and the exact Hellinger K-Means cluster assignments using a second, deterministic algorithm family that does not require specifying $K$ upfront.
+
+### Results & Visual Evidence (`benchmarks/hierarchial_clustering_to_check_k/`)
+Executed via [src/plot_hierarchical_check.py](src/plot_hierarchical_check.py) on the `30 × 30` pairwise JSD distance matrix:
+* **Unambiguous merge-height cliff at $K = 3$:**
+  * **Average linkage:** Largest jump occurs at $K = 3 \to 2$ (`+0.7385` JSD, jumping **6.7×** from `0.1287` at $4 \to 3$ to `0.8671` at $3 \to 2$).
+  * **Complete linkage:** Largest jump also occurs at $K = 3 \to 2$ (`+0.6829` JSD, from `0.1962` to `0.8791`).
+* **Clean separation margin:** Within-group pairwise JSD is `0.0220–0.1962` (`mean 0.0799`) vs. between-group JSD `0.8592–0.9094` (`mean 0.8784`)—a **4.4× empty margin** between the farthest peers and closest non-peers.
+* **Exact cross-algorithm agreement at $K = 3$:**
+  * `ARI(Hier Average, Hier Complete) = 1.0000`
+  * `ARI(Hier Average, Hellinger K-Means) = 1.0000` *(agreement immediately drops to `0.908`, `0.691`, `0.529` for $K = 4..6$, confirming further splits cut noise)*
+* **Saved visual plots & merge table in `benchmarks/hierarchial_clustering_to_check_k/`:**
+  * `dendrogram_jsd_average.svg` — full 30-machine dendrogram with cut line at `JSD = 0.50`
+  * `merge_heights_jsd.svg` — average vs. complete linkage merge cliff
+  * `jsd_distance_heatmap.svg` — reordered `30 × 30` JSD matrix displaying three crisp `10 × 10` diagonal blocks
+  * `hierarchical_jsd_merges.csv` — full 29-step merge-distance log
+
+
 
 
 

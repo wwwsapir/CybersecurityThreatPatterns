@@ -91,6 +91,56 @@ def pairwise_euclidean_matrix(X: np.ndarray) -> np.ndarray:
     return np.sqrt(np.sum(diff * diff, axis=-1))
 
 
+def agglomerative_linkage_tree(
+    dist_matrix: np.ndarray,
+    linkage: str = "average",
+) -> list[tuple[int, int, float, int]]:
+    """Run agglomerative clustering and return scipy-style linkage rows.
+
+    Each row is (left_node_id, right_node_id, merge_distance, merged_size),
+    where leaves are 0..N-1 and step i creates node N + i.
+    """
+    if linkage not in {"average", "complete", "single"}:
+        raise ValueError(f"Unsupported linkage: {linkage!r}")
+
+    D = np.asarray(dist_matrix, dtype=np.float64)
+    n = D.shape[0]
+    clusters: dict[int, list[int]] = {i: [i] for i in range(n)}
+    next_cid = n
+    rows: list[tuple[int, int, float, int]] = []
+
+    while len(clusters) > 1:
+        cids = sorted(clusters)
+        best_pair: tuple[int, int] | None = None
+        best_dist = float("inf")
+
+        for a_idx in range(len(cids)):
+            ca = cids[a_idx]
+            ma = clusters[ca]
+            for b_idx in range(a_idx + 1, len(cids)):
+                cb = cids[b_idx]
+                mb = clusters[cb]
+                sub = D[np.ix_(ma, mb)]
+                if linkage == "average":
+                    d = float(np.mean(sub))
+                elif linkage == "complete":
+                    d = float(np.max(sub))
+                else:
+                    d = float(np.min(sub))
+                if d < best_dist:
+                    best_dist = d
+                    best_pair = (ca, cb)
+
+        assert best_pair is not None
+        ca, cb = best_pair
+        merged = clusters.pop(ca) + clusters.pop(cb)
+        clusters[next_cid] = merged
+        rows.append((ca, cb, best_dist, len(merged)))
+        next_cid += 1
+
+    return rows
+
+
 def agglomerative_hierarchical(
     dist_matrix: np.ndarray,
     linkage: str = "average",
