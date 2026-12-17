@@ -132,6 +132,64 @@ Build the clean, reusable data-loading and causal process-tree reconstruction pi
   * `build_machine_trees()` + `save_machine_trees()` aggregate each machine's `reference` `exec` counts into a `/usr/bin/systemd`-rooted tree (marking the 5 initial processes with `is_initial: true` and accumulating `exec_count` along every observed ordered path) and save all 30 trees to [machine_trees.json](machine_trees.json) for future reference and manual inspection.
   * Initial observation from [machine_trees.json](machine_trees.json): all 30 machines fall into exactly **3 distinct tree topologies** (`10` machines with 12 paths, `10` with 14 paths, `10` with 15 paths; 25 distinct paths fleet-wide)—to be validated quantitatively via multi-view clustering next (checking for any hidden frequency/rate sub-clusters).
 
+---
+
+## Stage 5: Timestamp Analysis & Clean Temporal Holdout Split (`reference` Nov 1–5 vs. Nov 6–7)
+
+### Goal
+Audit whether `timestamp_us` carries behavioral timing signal (wall-clock schedule or process-lifecycle latencies) and partition the clean 7-day `reference` dataset chronologically into a **model-fitting window** and an **out-of-sample, guaranteed-clean validation/calibration window** before training any anomaly scorer, following [assignment.md](assignment.md).
+
+### Timestamp Signal Decisions (Excluded Timing Features)
+Empirical checks show that wall-clock schedules and per-process spawn latencies are synthetic constants/noise with zero behavioral signal:
+1. **Wall-clock time (`hour`, `day-of-week`, `minute`):** All 30 machines operate uniformly 24/7 (`0/30` hosts have silent hours, days, or minutes; on `34,182` independent root jobs in `reference`, per-machine $\chi^2 / \text{df}$ median is `0.99` for hours and `0.96` for minutes, and `cron` children fire uniformly across minutes `0`–`59`).
+2. **Parent `fork` → child `fork` latency (non-initial parents):** Consistently **`91.0`–`108.9 ms`** (mean `100.0 ms`, std `3.67 ms`) across all 30 machines, all 5 non-initial parent binaries, and both `reference` (`n = 36,648`) and `development` (`n = 10,500`, zero outliers). *(Attaching this delta to the parent would also violate the no-future-information rule.)*
+3. **Process `fork` → `exec` latency:** Literally **constant `1,000 µs` (`1.000 ms`)** across **100% of all `121,456` processes** in `reference`, `development`, and `evaluation` (`min = 1,000 µs`, `max = 1,000 µs`, zero variance).
+
+*(Decision: do not engineer wall-clock or spawn-latency features from `timestamp_us`; retain `timestamp_us` for causal ordering, the clean holdout split below, and checking job rate/burstiness.)*
+
+### Verified Split Specification
+* **UTC Cutoff:** `2026-11-06 00:00:00 UTC` (`timestamp_us = 1793923200000000`)
+* **Fit Window (Days 1–5, Nov 1–5):** `152,094` events (`50,698` `exec` events, `71.6%`)
+* **Clean Calibration / Holdout Window (Days 6–7, Nov 6–7):** `60,396` events (`20,132` `exec` events, `28.4%`—nearly identical in size to `development`'s `20,272` `exec` events)
+* **Boundary Integrity:** `0` processes span the Nov 5 → Nov 6 midnight boundary, so no process chain is split across train and holdout.
+
+### Why This Split Is Important (Interview Defense)
+1. **Only way to measure false positives cleanly:** Both `development` and `evaluation` are **unlabeled mixtures** containing unknown anomalies, so you cannot compute a true false-positive rate on them. Holding back Nov 6–7 gives a guaranteed-clean, unseen validation set where every alert is a known false positive.
+2. **Prevents in-sample threshold optimism:** Setting the alert threshold on the same events used to fit model parameters underestimates tail scores on unseen normal activity, leading to excessive false alerts in `development`/`evaluation`.
+3. **Fair, label-free baseline comparison:** [assignment.md](assignment.md) requires comparing the grouped model against the single-group baseline on **false alerts on the held-back clean reference days** using the exact same threshold calibration rule.
+4. **Why chronological instead of random split:** A random row split would break parent–child process chains across train/validation and violate causal time ordering. Splitting by day mirrors production deployment (past normal data → future unseen days).
+5. **Exact order of use (per [assignment.md](assignment.md)):**
+   * **All 7 days (Nov 1–7):** Learn machine groups *(and cross-check stability via Days 1–3 vs. Days 4–7)*.
+   * **Days 1–5 → Days 6–7:** Fit both the grouped model and single-group baseline on Nov 1–5; calibrate and evaluate clean false alerts on Nov 6–7.
+   * **Final refit (optional):** Refit model parameters on all 7 `reference` days while keeping the exact same threshold rule fixed.
+
+---
+
+## Stage 6: Machine-Clustering Representation & Algorithm Choice
+
+### Goal
+Select a production-ready clustering method to group the 30 machines by their `reference` behavior, and establish a rigorous, reproducible way to choose and justify $K$.
+
+### Input Representation (`src/clustering.py`)
+* Build a **`30 × 25` numeric probability matrix** (`probs_df`): one row per machine, one column per distinct ordered `ancestry_path` observed in `reference.events.jsonl` (7 days), where cell $(m, j)$ is machine $m$'s proportion of `exec` events on path $j$ ($\sum_j p_{m,j} = 1$).
+* **Why continuous path probabilities over binary presence (`0/1`):** Binary features (e.g. K-Modes / binary Jaccard) discard frequency ratios (such as `systemd -> python3 -> sh` running at `18.5%` on App/Media vs. `1.9%` on Cron/ETL) and are fragile to a single stray command flipping `0 -> 1`.
+* **Why ordered `ancestry_path` over `executable` unigrams:** Preserves parent→child direction and depth (e.g., `python3 -> sh` vs. `cron -> sh -> python3`).
+* **Identifier compliance:** Only the pure `30 × 25` float matrix enters the clustering model; `machine_id` is strictly a row label used afterward to map `machine_id -> group_id`.
+
+### Chosen Production Model: Hellinger K-Means (`sqrt(p_m)`)
+* **Feature transform:** Apply $\mathbf{x}_m = \sqrt{\mathbf{p}_m}$ before K-Means so Euclidean distance in $\mathbb{R}^{25}$ equals the **Hellinger distance** between probability distributions (bounded, zero-safe, tightly equivalent to JSD, and avoids letting 1–2 largest paths dominate raw Euclidean squared error).
+* **Why K-Means for production:**
+  * **Scales linearly ($O(N \cdot K \cdot D)$):** Unlike Agglomerative Hierarchical Clustering ($O(N^2)$ memory / $O(N^3)$ time), K-Means handles a growing production fleet (thousands of machines) without needing an $N \times N$ pairwise distance matrix.
+  * **Clean onboarding of new machines:** Produces explicit workload centroids for assigning future machines via `fit()` / `predict()`.
+  * **Why not alternatives:** DBSCAN can leave hosts unassigned as noise (`-1`) and is fragile at $N = 30$; full GMM overfits covariances at $N = 30, D = 25$; plain Multinomial EM suffers from count-scale BIC over-splitting under mild per-host variance.
+* **Mitigating K-Means' local-minimum risk:** Run K-Means with `k-means++` initialization across **multiple independent restarts** (with a fixed random seed for reproducibility) and select the run with the lowest total within-cluster squared distance to centroids (inertia).
+
+### Cross-Check & $K$-Validation Method: Agglomerative Hierarchical Clustering + JSD
+* Because our fleet currently has only **$N = 30$ machines**, computing the full `30 × 30` pairwise **Jensen–Shannon Distance (JSD)** matrix and running deterministic **Agglomerative Hierarchical Clustering** (average linkage) takes <1 ms.
+* **Role in the pipeline:** Hierarchical + JSD does not require specifying $K$ upfront—it builds the full merge tree ($K = 30 \to 1$) and exposes the **merge-height jump** directly. We use it alongside silhouette scores over $K = 2..8$, multi-view checks (`executable`, `parent -> child`, `ancestry_path`), and Day 1–3 vs. Day 4–7 stability to independently confirm that our chosen $K$ and Hellinger K-Means assignments are not artifacts of initialization or spherical assumptions.
+
+
+
 
 
 
